@@ -107,7 +107,7 @@ freeaddrinfo(this->res);
 - **freeaddrinfo** is called to free the memory allocated for the **addrinfo** structures.
 
 
-## Summary
+# Summary
 
 This code sets up a server socket using the following steps:
 
