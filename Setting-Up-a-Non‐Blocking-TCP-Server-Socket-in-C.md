@@ -1,7 +1,7 @@
 # Step-by-Step Explanation
 ## Setting up hints Structure for getaddrinfo:
 
-```
+```cpp
 this->hints.ai_family = AF_INET;
 this->hints.ai_socktype = SOCK_STREAM;
 this->hints.ai_flags = AI_PASSIVE;
@@ -14,7 +14,7 @@ this->hints.ai_flags = AI_PASSIVE;
 
 ## Calling getaddrinfo:
 
-```
+```cpp
 if (getaddrinfo(NULL, port, &this->hints, &this->res) < 0)
 {
     throw std::runtime_error("getaddrinfo failed");
@@ -30,7 +30,7 @@ if (getaddrinfo(NULL, port, &this->hints, &this->res) < 0)
 
 ## Creating a Socket:
 
-```
+```cpp
 this->manager_fd = socket(this->res->ai_family, this->res->ai_socktype,
     this->res->ai_protocol);
 if (this->manager_fd < 0)
@@ -45,7 +45,7 @@ if (this->manager_fd < 0)
 
 ## Setting Socket Options:
 
-```
+```cpp
 int optvalue = 1;
 if (setsockopt(this->manager_fd, SOL_SOCKET, SO_REUSEADDR, &optvalue,
     sizeof(optvalue)) < 0)
@@ -60,7 +60,7 @@ if (setsockopt(this->manager_fd, SOL_SOCKET, SO_REUSEADDR, &optvalue,
 
 ## Setting the Socket to Non-Blocking Mode:
 
-```
+```cpp
 if (fcntl(this->manager_fd, F_SETFL, O_NONBLOCK) < 0)
 {
     throw std::runtime_error("set nonblocking socket failed");
@@ -73,7 +73,7 @@ if (fcntl(this->manager_fd, F_SETFL, O_NONBLOCK) < 0)
 
 ## Binding the Socket:
 
-```
+```cpp
 if (bind(this->manager_fd, this->res->ai_addr, this->res->ai_addrlen) < 0)
 {
     throw std::runtime_error("bind socket failed");
@@ -86,7 +86,7 @@ if (bind(this->manager_fd, this->res->ai_addr, this->res->ai_addrlen) < 0)
 
 ## Listening for Connections:
 
-```
+```cpp
 if (listen(this->manager_fd, MAX_CONNECTIONS) < 0)
 {
     throw std::runtime_error("Unable to listen");
@@ -100,7 +100,7 @@ if (listen(this->manager_fd, MAX_CONNECTIONS) < 0)
 
 ## Freeing the Address Info:
 
-```
+```cpp
 freeaddrinfo(this->res);
 ```
 
