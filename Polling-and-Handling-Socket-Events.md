@@ -24,6 +24,8 @@ if (poll(&(this->pollfds)[0], this->pollfds.size(), -1) == -1)
 - **-1** as the timeout means **poll** will wait indefinitely for an event.
 - If **poll** returns **-1**, an error occurred, and a runtime error is thrown with the message "poll failed".
 
+https://man7.org/linux/man-pages/man2/poll.2.html
+
 
 ## Iterate Over pollfds Vector:
 
